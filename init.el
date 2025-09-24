@@ -87,7 +87,6 @@
 
 (use-package atom-one-dark-theme
   :ensure t
-  :elpaca
   (:host github :repo "jonathanchu/atom-one-dark-theme")
   :config
   (load-theme 'atom-one-dark t))
@@ -95,15 +94,40 @@
 
 (use-package winum
   :ensure t
-  :elpaca
   (:host github :repo "deb0ch/emacs-winum")
   :config
   (winum-mode)
   )
 
 
+(use-package timelines-md
+  :ensure t
+  ;; Point elpaca to your github repo
+  (:host github :repo "amos-joshua/emacs-timelines-md")
+  :bind
+  ;; Set the keybinding for the function
+  ("C-c d" . insert-current-date))
+
+(use-package treemacs
+  :ensure t
+  :config
+  (setq treemacs-width 30)
+)
+
+(use-package persp-mode
+  :ensure t
+  :config  
+  )
+
+
+(use-package treepersp
+  :elpaca (:repo "/home/amos/Projects/emacs-treepersp" :main "treepersp.el")
+  :after treemacs persp-mode
+  :config
+)
+
 ;;;;;;
-;; config
+;; bind
 
 (menu-bar-mode -1)
 (tool-bar-mode 0)
