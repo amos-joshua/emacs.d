@@ -72,7 +72,17 @@
   :bind
   ("C-x g" . magit-status)
   :config
-  (setq magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1))
+  (setq magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1)
+  (define-key magit-status-mode-map (kbd "M-1") nil)
+  (define-key magit-status-mode-map (kbd "M-2") nil)
+  (define-key magit-status-mode-map (kbd "M-3") nil)
+  (define-key magit-status-mode-map (kbd "M-4") nil)
+  (define-key magit-status-mode-map (kbd "M-5") nil)
+  (define-key magit-status-mode-map (kbd "M-6") nil)
+  (define-key magit-status-mode-map (kbd "M-7") nil)
+  (define-key magit-status-mode-map (kbd "M-8") nil)
+  (define-key magit-status-mode-map (kbd "M-9") nil)
+  )
 
 
 (use-package atom-one-dark-theme

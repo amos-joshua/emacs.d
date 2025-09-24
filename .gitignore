@@ -6,7 +6,7 @@ straight/
 elpa/
 quelpa/
 lisp/
-
+transient/
 projects
 projectile-bookmarks.eld
 
