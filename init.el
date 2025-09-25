@@ -112,6 +112,7 @@
   :ensure t
   :config
   (setq treemacs-width 30)
+  (treemacs-resize-icons 18)
 )
 
 (use-package perspective
