@@ -114,17 +114,26 @@
   (setq treemacs-width 30)
 )
 
-(use-package persp-mode
+(use-package perspective
   :ensure t
-  :config  
+  (:host github :repo "nex3/perspective-el")
+  :bind
+  :config
+  (persp-mode)
   )
 
+(use-package treemacs-perspective 
+  :after (treemacs perspective)
+  :ensure t
+  :config (treemacs-set-scope-type 'Perspectives))
 
 (use-package treepersp
   :elpaca (:repo "/home/amos/Projects/emacs-treepersp" :main "treepersp.el")
-  :after treemacs persp-mode
+  :after (treemacs perspective)
+  :commands (treepersp-switch-prefix treepersp-clear-prefix treepersp-test-install)
   :config
-)
+  ;; Package is now loaded and configured
+  )
 
 ;;;;;;
 ;; bind
@@ -142,6 +151,7 @@
 (setq-default c-basic-offset 4)
 
 
+
 ;;;;;;;
 ;; Global keys
 (global-set-key (kbd "M-1") 'winum-select-window-1)
@@ -152,3 +162,15 @@
 (global-set-key (kbd "M-6") 'winum-select-window-6)
 (global-set-key (kbd "M-7") 'winum-select-window-7)
 
+
+
+(global-set-key (kbd "C-x x 0") (lambda () (interactive) (treepersp-switch-prefix "0")))
+(global-set-key (kbd "C-x x 1") (lambda () (interactive) (treepersp-switch-prefix "1")))
+(global-set-key (kbd "C-x x 2") (lambda () (interactive) (treepersp-switch-prefix "2")))
+(global-set-key (kbd "C-x x 3") (lambda () (interactive) (treepersp-switch-prefix "3")))
+(global-set-key (kbd "C-x x 4") (lambda () (interactive) (treepersp-switch-prefix "4")))
+(global-set-key (kbd "C-x x 5") (lambda () (interactive) (treepersp-switch-prefix "5")))
+(global-set-key (kbd "C-x x 6") (lambda () (interactive) (treepersp-switch-prefix "6")))
+(global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "7")))
+(global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "8")))
+(global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "9")))
