@@ -112,6 +112,7 @@
   :ensure t
   :config
   (setq treemacs-width 30)
+  ("M-t" . treemacs)
   (treemacs-resize-icons 18)
 )
 
@@ -121,6 +122,13 @@
   :bind
   :config
   (persp-mode)
+  )
+
+(use-package kubed
+  :ensure t
+  (:host github :repo "emacsmirror/kubed")
+  :bind
+  :config
   )
 
 (use-package treemacs-perspective 
@@ -135,6 +143,78 @@
   :config
   ;; Package is now loaded and configured
   )
+
+
+(use-package lsp-mode
+  :init
+  (setq lsp-keymap-prefix "C-c l")
+  :hook (
+         (python-mode . lsp)
+         (terraform-mode . lsp)
+         )
+  :config
+  (setq lsp-pylsp-server-command
+        '("~/.pyenv/versions/emacs-lsp/bin/pylsp"))
+  (setq lsp-terraform-server "terraform-ls")
+  :commands (lsp lsp-deferred)
+  )
+
+;; optionally
+(use-package lsp-ui
+  :after lsp-mode
+  :commands (lsp-ui-mode)
+  :bind
+  ;; Binds for lsp-ui commands
+  ("C-c l l" . lsp-ui-peek-diagnostics-at-point)
+  ("C-c l n" . lsp-ui-peek-diagnostics-next)
+  ("C-c l p" . lsp-ui-peek-diagnostics-prev)
+  :hook (lsp-mode-hook . lsp-ui-mode)
+  :config
+
+  (setq lsp-ui-sideline-enable t
+      lsp-ui-sideline-show-hover t
+      lsp-ui-sideline-update-mode 'point)
+  ;; Optional: Adjust pop-up settings
+)
+
+(use-package lsp-treemacs :commands lsp-treemacs-errors-list)
+(use-package dap-mode)
+;; (use-package dap-LANGUAGE) to load the dap adapter for your language
+
+
+(use-package corfu
+  :init
+  (global-corfu-mode)
+  :config
+  (setq corfu-auto t)
+  (setq corfu-auto-delay 0.0)
+  (setq corfu-auto-prefix 1)
+  )
+
+
+;;;;;;
+;; Language modes
+(use-package terraform-mode
+  :init
+  :config
+  )
+
+;;;;;;;
+;; Terraform environment
+;; bootstrap with:
+;;   - manual install of terraform-ls (https://github.com/hashicorp/terraform-ls)
+
+;;;;;;;
+;; Python environment
+;; bootstrap with:
+;;   pyenv virtualenv 3.12.7 emacs-lsp
+;;   pyenv activate emacs-lsp
+;;   pip install 'python-lsp-server[all]'
+;;   pip install pylsp-mypy
+;;   pip install pylsp-rope
+;;   pip install isort
+;;   pip install black
+
 
 ;;;;;;
 ;; bind
@@ -175,3 +255,5 @@
 (global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "7")))
 (global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "8")))
 (global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "9")))
+
+(global-set-key (kbd "M-t") 'treemacs)
