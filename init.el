@@ -112,7 +112,8 @@
   :ensure t
   :config
   (setq treemacs-width 30)
-  ("M-t" . treemacs)
+  ("M-t" . treepersp-go-to-treemacs)
+  ("C-M-t" . treemacs)
   (treemacs-resize-icons 18)
 )
 
@@ -174,7 +175,13 @@
   (setq lsp-ui-sideline-enable t
       lsp-ui-sideline-show-hover t
       lsp-ui-sideline-update-mode 'point)
-  ;; Optional: Adjust pop-up settings
+
+  ;; don't show docstring warnings
+  (setq lsp-pylsp-plugins-pydocstyle-enabled nil)
+  ;; Disable certain checks
+   (setq lsp-pylsp-plugins-pycodestyle-enabled t
+         lsp-pylsp-plugins-pycodestyle-ignore ["E501"] ;; long lines
+         )
 )
 
 (use-package lsp-treemacs :commands lsp-treemacs-errors-list)
@@ -191,6 +198,12 @@
   (setq corfu-auto-prefix 1)
   )
 
+
+(use-package vterm
+  :ensure t
+  :commands vterm
+  :config
+  (setq vterm-buffer-name-string "vterm: %s"))
 
 ;;;;;;
 ;; Language modes
@@ -233,6 +246,44 @@
 
 
 
+;;;;;;
+;; files changed on disk
+
+(setq auto-revert-use-notify t)
+(global-auto-revert-mode 0)
+
+;; Hook to prompt instead
+(defun my/check-file-changes ()
+  (when (and buffer-file-name
+             (file-exists-p buffer-file-name)
+             (not (verify-visited-file-modtime (current-buffer))))
+    (when (y-or-n-p (format "File %s changed on disk. Reload? "
+                            (file-name-nondirectory buffer-file-name)))
+      (revert-buffer :ignore-auto :noconfirm))))
+(add-hook 'focus-in-hook #'my/check-file-changes)
+(add-hook 'after-save-hook #'my/check-file-changes)
+
+(defun my/reload-file-if-changed ()
+  "Check if the current buffer’s file has changed on disk.
+If so, prompt to reload it."
+  (interactive)
+  (if (not buffer-file-name)
+      (message "This buffer is not visiting a file.")
+    (if (not (verify-visited-file-modtime (current-buffer)))
+        (when (y-or-n-p (format "File %s changed on disk. Reload? "
+                                (file-name-nondirectory buffer-file-name)))
+          (revert-buffer :ignore-auto :noconfirm)
+          (message "Reloaded %s" buffer-file-name))
+      (message "No changes detected for %s" buffer-file-name))))
+
+
+;;;;;;;
+;; prompt in the minibuffer
+
+(setq use-dialog-box nil)
+(setq use-file-dialog nil)
+(fset 'yes-or-no-p 'y-or-n-p)
+
 ;;;;;;;
 ;; Global keys
 (global-set-key (kbd "M-1") 'winum-select-window-1)
@@ -253,7 +304,12 @@
 (global-set-key (kbd "C-x x 5") (lambda () (interactive) (treepersp-switch-prefix "5")))
 (global-set-key (kbd "C-x x 6") (lambda () (interactive) (treepersp-switch-prefix "6")))
 (global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "7")))
-(global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "8")))
-(global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "9")))
+(global-set-key (kbd "C-x x 8") (lambda () (interactive) (treepersp-switch-prefix "8")))
+(global-set-key (kbd "C-x x 9") (lambda () (interactive) (treepersp-switch-prefix "9")))
 
-(global-set-key (kbd "M-t") 'treemacs)
+(global-set-key (kbd "M-t") 'treepersp-go-to-treemacs)
+(global-set-key (kbd "C-M-t") 'treemacs)
+(global-set-key (kbd "C-c k") 'kubed-prefix-map)
+
+
+(global-set-key (kbd "C-x C-r") #'my/reload-file-if-changed)
