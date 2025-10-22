@@ -152,6 +152,8 @@
   :hook (
          (python-mode . lsp)
          (terraform-mode . lsp)
+         (typescript-ts-mode . lsp)
+         (tsx-ts-mode . lsp)
          )
   :config
   (setq lsp-pylsp-server-command
@@ -228,6 +230,22 @@
 ;;   pip install isort
 ;;   pip install black
 
+
+;;;;;;;;;;;;;;;;;;
+;; Tree-sitter Configuration
+;; Automatically installs grammars and enables -ts- modes (Emacs 29+)
+
+(use-package treesit-auto
+  :ensure t
+  :custom
+  ;; 't' means install grammars automatically without prompting (recommended to fix your error)
+  ;; 'prompt' means ask before installing each grammar
+  (treesit-auto-install 't)
+  :config
+  ;; Automatically add Tree-sitter modes to auto-mode-alist
+  (treesit-auto-add-to-auto-mode-alist 'all)
+  ;; Enable the global minor mode to manage installation and mode switching
+  (global-treesit-auto-mode))
 
 ;;;;;;
 ;; bind
@@ -313,3 +331,16 @@ If so, prompt to reload it."
 
 
 (global-set-key (kbd "C-x C-r") #'my/reload-file-if-changed)
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-selected-packages
+   '(window-numbering vue-mode typescript-mode terraform-mode protobuf-mode projectile php-mode persp-mode magit lsp-dart kubed flycheck dockerfile-mode docker-compose-mode company cmake-mode atom-dark-theme apache-mode aidev-mode)))
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )
