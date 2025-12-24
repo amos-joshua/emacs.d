@@ -150,7 +150,7 @@
   :init
   (setq lsp-keymap-prefix "C-c l")
   :hook (
-         (python-mode . lsp)
+         (python-ts-mode . lsp)
          (terraform-mode . lsp)
          (typescript-ts-mode . lsp)
          (tsx-ts-mode . lsp)
@@ -237,12 +237,14 @@
 
 (use-package treesit-auto
   :ensure t
+  :init
   :custom
   ;; 't' means install grammars automatically without prompting (recommended to fix your error)
   ;; 'prompt' means ask before installing each grammar
   (treesit-auto-install 't)
   :config
   ;; Automatically add Tree-sitter modes to auto-mode-alist
+
   (treesit-auto-add-to-auto-mode-alist 'all)
   ;; Enable the global minor mode to manage installation and mode switching
   (global-treesit-auto-mode))
@@ -314,16 +316,10 @@ If so, prompt to reload it."
 
 
 
-(global-set-key (kbd "C-x x 0") (lambda () (interactive) (treepersp-switch-prefix "0")))
-(global-set-key (kbd "C-x x 1") (lambda () (interactive) (treepersp-switch-prefix "1")))
-(global-set-key (kbd "C-x x 2") (lambda () (interactive) (treepersp-switch-prefix "2")))
-(global-set-key (kbd "C-x x 3") (lambda () (interactive) (treepersp-switch-prefix "3")))
-(global-set-key (kbd "C-x x 4") (lambda () (interactive) (treepersp-switch-prefix "4")))
-(global-set-key (kbd "C-x x 5") (lambda () (interactive) (treepersp-switch-prefix "5")))
-(global-set-key (kbd "C-x x 6") (lambda () (interactive) (treepersp-switch-prefix "6")))
-(global-set-key (kbd "C-x x 7") (lambda () (interactive) (treepersp-switch-prefix "7")))
-(global-set-key (kbd "C-x x 8") (lambda () (interactive) (treepersp-switch-prefix "8")))
-(global-set-key (kbd "C-x x 9") (lambda () (interactive) (treepersp-switch-prefix "9")))
+(dolist (key (append (number-sequence ?0 ?9) (number-sequence ?a ?z)))
+  (let ((key-str (char-to-string key)))
+    (global-set-key (kbd (format "C-x x %s" key-str))
+                    (lambda () (interactive) (treepersp-switch-prefix key-str)))))
 
 (global-set-key (kbd "M-t") 'treepersp-go-to-treemacs)
 (global-set-key (kbd "C-M-t") 'treemacs)
